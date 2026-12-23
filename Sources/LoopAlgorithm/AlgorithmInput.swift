@@ -60,6 +60,7 @@ public protocol AlgorithmInput {
     /// on an input holding the experiment's whole window. When set, the run uses it instead of computing the
     /// level, so the input needs only the usual history. When nil the level is computed from this input.
     var slowRetrospectiveCorrectionLevel: Double? { get }
+    var negativeInsulinDamper: Double? { get } // Optional negative-insulin-damper coefficient in [0,1]; nil = disabled
 }
 
 public extension AlgorithmInput {
@@ -67,6 +68,7 @@ public extension AlgorithmInput {
     var experiments: Set<ExperimentOption> { [] }
     var volatilityBaseline: Double? { nil }
     var slowRetrospectiveCorrectionLevel: Double? { nil }
+    var negativeInsulinDamper: Double? { nil }
 }
 
 extension AlgorithmInput {
